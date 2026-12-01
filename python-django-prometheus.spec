@@ -20,6 +20,8 @@ Django middlewares to monitor your application with Prometheus.io.
 
 %prep
 %setup -q -n django_prometheus-2.5.0
+# pytest-runner is only there so setup.py test can run. ABF has no network.
+sed -i '/setup_requires=\["pytest-runner"\]/d' setup.py
 
 %files
 %license LICENSE
